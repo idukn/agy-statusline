@@ -18,10 +18,13 @@ Antigravity CLI (`agy`) 向けの 1 行カスタムステータスラインス�
 
 ## 動作要件
 
-- macOS 標準の `/usr/bin/jq`
+- **macOS / Linux (`agy-statusline.sh`)**: macOS 標準の `/usr/bin/jq`
   - Linux や別環境の `jq` を使う場合は、`agy-statusline.sh` 内の `/usr/bin/jq` を環境に合わせて書き換えてください。
+- **Windows (`agy-statusline.ps1`)**: Windows PowerShell 5.1 以上 または PowerShell 7+（外部コマンド不要）
 
 ## セットアップ
+
+### macOS / Linux (Bash)
 
 1. スクリプトに実行権限を付与します。
 
@@ -49,7 +52,29 @@ chmod +x /path/to/agy-statusline.sh
 }
 ```
 
+### Windows (PowerShell)
+
+1. `agy` のチャット欄で以下を実行して有効化します（パスは配置先に合わせて変更してください。Windows では `"` を付けるとパス文字として解釈されエラーになるため、クォートなしで指定します）。
+
+```text
+/statusline powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\path\to\agy-statusline.ps1
+```
+
+または、`%USERPROFILE%\.gemini\antigravity-cli\settings.json` に直接以下を追加します。
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\\path\\to\\agy-statusline.ps1",
+    "enabled": true,
+    "padding": 0,
+    "stack_with_default": false
+  }
+}
+```
+
 ## カスタマイズ
 
-- **右端余白の調整**: スクリプト冒頭の `MARGIN=2` を端末やパディングに合わせて `0`〜`4` などに変更できます。
-- **ペイロード確認（デバッグ）**: 7 行目の `# printf '%s\n' "$input" > /tmp/agy-statusline-debug.json` のコメントを外すと、`agy` から渡される JSON を確認できます。
+- **右端余白の調整**: スクリプト冒頭の `MARGIN=2`（PowerShell 版は `$Margin = 2`）を端末やパディングに合わせて `0`〜`4` などに変更できます。
+- **ペイロード確認（デバッグ）**: `agy-statusline.sh` の 7 行目（PowerShell 版は `agy-statusline.ps1` の 22 行目）のコメントを外すと、`agy` から渡される JSON を確認できます。
